@@ -26,6 +26,10 @@ Optional:
     - sftp_config (block):
         - trusted_host_keys (optional)
         - user_secret_id (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -55,6 +59,11 @@ EOT
     sftp_config = optional(object({
       trusted_host_keys = optional(set(string))
       user_secret_id    = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {

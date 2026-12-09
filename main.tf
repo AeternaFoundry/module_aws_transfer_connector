@@ -43,5 +43,14 @@ resource "aws_transfer_connector" "transfer_connectors" {
       user_secret_id    = sftp_config.value.user_secret_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
